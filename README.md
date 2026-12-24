@@ -1,5 +1,7 @@
 # TG-30
 
+Live site: https://sp1kkelpoes.github.io/tg-30/
+
 A static website for the whole Pokémon TCG 30th Celebration collection: 514 cards and variants, ungraded and graded prices, price history and a checklist that needs no account. It has no backend, no build step, no API keys and no dependencies.
 
 ## Run it on your computer
