@@ -1,0 +1,11 @@
+{
+  "note": "Individual completed sales reported by a named publication. These are single events, not market prices.",
+  "sales": [
+    { "card": "cc-149-147", "grade": "BGS 10 Black Label", "price": 18100, "currency": "USD", "when": "October 2026", "source": "Sports Illustrated", "url": "https://www.si.com/collectibles/the-5-biggest-sales-from-pokemon-30th-celebration-so-far", "context": "First Black Label copy at the time of sale" },
+    { "card": "cc-4-102", "grade": "BGS 10 Black Label", "price": 15000, "currency": "USD", "when": "Early November 2026", "source": "Sports Illustrated", "url": "https://www.si.com/collectibles/the-5-biggest-sales-from-pokemon-30th-celebration-so-far" },
+    { "card": "30c-b", "grade": "PSA 10", "price": 13850.69, "currency": "USD", "when": "11 October 2026", "source": "Sports Illustrated", "url": "https://www.si.com/collectibles/the-5-biggest-sales-from-pokemon-30th-celebration-so-far" },
+    { "card": "30c-152", "grade": "BGS 10 Black Label", "price": 13725, "currency": "USD", "when": "Early November 2026", "source": "Sports Illustrated", "url": "https://www.si.com/collectibles/the-5-biggest-sales-from-pokemon-30th-celebration-so-far" },
+    { "card": "30c-r", "grade": "PSA 10", "price": 13700, "currency": "USD", "when": "October 2026", "source": "Sports Illustrated", "url": "https://www.si.com/collectibles/the-5-biggest-sales-from-pokemon-30th-celebration-so-far" },
+    { "card": "30c-b", "grade": "Ungraded", "price": 20000, "currency": "USD", "when": "14 September 2026", "source": "Wargamer", "url": "https://www.wargamer.com/pokemon-trading-card-game/30th-celebration-RGB-mew", "context": "eBay sale reported before the official release" }
+  ]
+}
