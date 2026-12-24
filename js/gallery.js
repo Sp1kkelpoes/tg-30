@@ -109,15 +109,16 @@ function tile(c) {
       markButtons(c)));
 }
 function table(list) {
-  const cell = (v) => (v ? el('td', { class: 'num' }, v) : el('td', { class: 'num none', title: NO_PRICE }, 'No data', el('span', { class: 'sr' }, `: ${NO_PRICE}`)));
-  return el('div', { class: 'table-wrap' }, el('table', { class: 'list' },
-    el('thead', {}, el('tr', {}, ['Card', 'Number', 'Rarity', 'Type', 'Ungraded', 'PSA 9', 'PSA 10', 'Checklist'].map((h, i) => el('th', { scope: 'col', class: i > 3 && i < 7 ? 'num' : null }, h)))),
-    el('tbody', {}, list.map((c) => el('tr', {},
-      el('th', { scope: 'row' }, el('a', { href: `#card/${c.id}`, onclick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(c.id); } }, picture(c, 'small', { loading: 'lazy', alt: '' }), el('span', {}, c.name, c.variant ? el('small', {}, c.variant) : null))),
-      el('td', { class: 'nowrap' }, c.number), el('td', {}, c.rarity),
-      el('td', {}, c.kind === 'Pokémon' ? el('span', { class: 'types' }, c.types.map(energy)) : c.kind),
+  // The roles are spelled out because phones lay rows out as blocks, which can drop the table meaning for screen readers.
+  const cell = (v) => (v ? el('td', { class: 'num', role: 'cell' }, v) : el('td', { class: 'num none', role: 'cell', title: NO_PRICE }, 'No data', el('span', { class: 'sr' }, `: ${NO_PRICE}`)));
+  return el('div', { class: 'table-wrap' }, el('table', { class: 'list', role: 'table' },
+    el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' }, ['Card', 'Number', 'Rarity', 'Type', 'Ungraded', 'PSA 9', 'PSA 10', 'Checklist'].map((h, i) => el('th', { scope: 'col', role: 'columnheader', class: i > 3 && i < 7 ? 'num' : null }, h)))),
+    el('tbody', { role: 'rowgroup' }, list.map((c) => el('tr', { role: 'row' },
+      el('th', { scope: 'row', role: 'rowheader' }, el('a', { href: `#card/${c.id}`, onclick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(c.id); } }, picture(c, 'small', { loading: 'lazy', alt: '' }), el('span', {}, c.name, c.variant ? el('small', {}, c.variant) : null))),
+      el('td', { class: 'nowrap', role: 'cell' }, c.number), el('td', { role: 'cell' }, c.rarity),
+      el('td', { role: 'cell' }, c.kind === 'Pokémon' ? el('span', { class: 'types' }, c.types.map(energy)) : c.kind),
       cell(c.raw && money(c.raw.usd)), cell(c.price.graded?.psa9 && money(c.price.graded.psa9)), cell(c.psa10 && psa10Text(c.psa10)),
-      el('td', {}, markButtons(c)))))));
+      el('td', { role: 'cell' }, markButtons(c)))))));
 }
 
 export function render() {

@@ -12,7 +12,7 @@ function hero() {
   const n = (r) => db.cards.filter((c) => c.region === r).length;
   $('hero-summary').textContent = `${n('EN')} English cards and variants, plus the ${n('JP')}-card Japanese collection. Ungraded and graded prices are kept strictly apart, and you never need an account.`;
   const featured = ['cc-4-102', '30c-r', '30c-150', '30c-g', 'cc-149-147', '30c-b', '30c-158'].map((id) => db.byId.get(id)).filter(Boolean);
-  $('fan').replaceChildren(...featured.map((c, i) => el('a', { href: `#card/${c.id}`, style: `--i:${i - (featured.length - 1) / 2}`, 'aria-label': `${c.name} ${c.number}, open details`, onclick: (e) => { e.preventDefault(); detail.show(c.id); } }, picture(c, 'large', { alt: '', fetchpriority: 'high' }))));
+  $('fan').replaceChildren(...featured.map((c, i) => el('a', { href: `#card/${c.id}`, style: `--i:${i - (featured.length - 1) / 2}`, 'aria-label': `${c.name} ${c.number}, open details`, onclick: (e) => { e.preventDefault(); detail.show(c.id); } }, picture(c, 'large', { alt: '', fetchpriority: 'high', decoding: 'sync' }))));
 }
 function progress() {
   const box = (region, title) => {

@@ -125,7 +125,7 @@ select option { background: var(--raised); }
 .marks.labelled button[aria-pressed=true] { color: var(--bg); }
 
 /* List */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+.table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 .list th, .list td { padding: 8px 14px; text-align: left; border-top: 1px solid var(--line); font-weight: 400; }
 .list thead th { border-top: 0; color: var(--soft); font-size: 14px; padding-block: 12px; white-space: nowrap; }
@@ -204,15 +204,22 @@ footer { padding: 28px var(--gut) 44px; border-top: 1px solid var(--line); color
   .list :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
   .list th, .list td { padding-inline: 10px; } .list tbody a { min-width: 150px; }
 }
+@media (max-width: 820px) {
+  .brand { font-size: 15px; } .brand span { white-space: normal; line-height: 1.15; max-width: 130px; }
+  .list :is(th, td):nth-child(6) { display: none; } .list tbody a { min-width: 0; gap: 12px; }
+  .list, .list tbody { display: block; } .list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .list tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; padding: 14px 12px; border-top: 1px solid var(--line); contain-intrinsic-size: auto 192px; } .list tbody tr:first-child { border-top: 0; }
+  .list tbody :is(th, td) { padding: 0; border: 0; } .list tbody th { grid-area: 1 / 1 / 2 / -1; padding-right: 84px; } .list td:nth-child(2) { grid-area: 1 / 2; justify-self: end; align-self: center; color: var(--soft); }
+  .list td.num { text-align: left; white-space: normal; } .list td.num::before { display: block; font-size: 14px; font-weight: 400; color: var(--soft); } .list td:nth-child(5)::before { content: "Ungraded" / ""; } .list td:nth-child(7)::before { content: "PSA 10" / ""; }
+  .list td:last-child { grid-column: 1 / -1; } .list .marks:not(.labelled) button { flex: 1; width: auto; }
+}
 @media (max-width: 680px) {
   .top { flex-wrap: wrap; gap: 0 14px; } .top .segmented { margin-left: auto; } .top nav { order: 3; width: 100%; margin: 0; gap: 20px; }
-  .brand { font-size: 15px; } .brand span { white-space: normal; line-height: 1.15; max-width: 130px; }
   html { scroll-padding-top: 116px; }
   .search { flex-basis: 100%; } .filters-toggle { display: inline-flex; flex: 1; } .sort { flex: 1 1 100%; width: auto; order: 5; }
   .filters { display: none; grid-template-columns: 1fr 1fr; } .toolbar.open .filters { display: grid; }
   .fan { --spread: 24%; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; } .price { flex-wrap: wrap; gap: 0 8px; } .price dd.none { text-align: left; }
-  .list :is(th, td):nth-child(6) { display: none; } .list tbody a { min-width: 128px; gap: 10px; }
   .marks { gap: 4px; } .marks:not(.labelled) button { min-width: 0; height: 40px; }
   .tile-meta { flex-direction: column; gap: 0; } .tile-meta span:last-child { text-align: left; }
   dialog { width: 100vw; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
